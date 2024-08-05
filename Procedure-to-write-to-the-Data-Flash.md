@@ -1,5 +1,3 @@
-# Procedure to write to the Data Flash
-
 1. Begin transmission.
 2. Write byte `0x3E`, which means calling the _AltManufacturingAccess_ function.
 3. Write the DF address in Little Endian.
