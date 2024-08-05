@@ -9,7 +9,7 @@
 9. Write length byte - it will automatically be sent to the following `0x61` _MacDataLength_ function.
 10. End transmission.
 
-The checksum is calculated by summing the bytes of the DF address and the data bytes, followed by inversion and truncation to one byte.
+Сhecksum is calculated by summing the bytes of the DF address and the data bytes, followed by inversion and truncation to one byte.
 
 Length is the total number of bytes: the number of address bytes plus the number of data bytes.
 
