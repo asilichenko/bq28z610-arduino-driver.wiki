@@ -11,12 +11,15 @@
 
 Сhecksum is calculated by summing the bytes of the DF address and the data bytes, followed by inversion and truncation to one byte.
 
-Length is the total number of bytes: the number of address bytes plus the number of data bytes.
+Length is the total number of bytes: `address` length plus `data` length plus `checksum` length plus `length` length itself. Or in other words: `data` length + 4.
 
 For example you want to change the "Charge Term Taper Current":
 - DF address: `0x4693`
+- DF address length: 2 bytes
 - Data length for I2 DF type: 2 bytes
 - Data (new value): 16 mA = `0x0010`
+- Checksum length: 1 byte
+- Length length: 1 byte
 
 Send the data:
 ```
@@ -37,7 +40,7 @@ byte(~0x00E9) = byte(0xFF16) = 0x16
 
 Calculate the length:
 ```
-2 + 2 = 4
+2 + 2 + 2 = 6
 ```
 
 Send the checksum and length:
@@ -45,11 +48,11 @@ Send the checksum and length:
 beginTransmission
 write: 0x60 - call the function MACDataChecksum
 write: 0x16 - calculated checksum
-write: 0x04 - calculated length
+write: 0x06 - calculated length
 endTransmission
 ```
 
-All bytes sent during the session: `[ 60 16 04 ]`
+All bytes sent during the session: `[ 60 16 06 ]`
 
 ## Credits
 * User "silomilo" from the Texas Intruments forum:
