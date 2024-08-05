@@ -11,7 +11,7 @@
 
 The checksum is calculated by summing the bytes of the DF address and the data bytes, followed by inversion and truncation to one byte.
 
-Length is the number of data bytes plus 1 (checksum byte) plus 1 (length byte itself).
+Length is the total number of bytes: the number of address bytes plus the number of data bytes.
 
 For example you want to change the "Charge Term Taper Current":
 - DF address: `0x4693`
