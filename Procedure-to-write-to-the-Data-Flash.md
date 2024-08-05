@@ -1,0 +1,54 @@
+# Procedure to write to the Data Flash
+
+1. Begin transmission.
+2. Write byte `0x3E`, which means calling the _AltManufacturingAccess_ function.
+3. Write the DF address in Little Endian.
+4. Write data in Little Endian.
+5. End transmission.
+6. Begin transmission.
+7. Write byte `0x60`, which means calling the _MacDataChecksum_ function.
+8. Write checksum byte.
+9. Write length byte - it will automatically be sent to the following `0x61` _MacDataLength_ function.
+10. End transmission.
+
+The checksum is calculated by summing the bytes of the DF address and the data bytes, followed by inversion and truncation to one byte.
+
+Length is the number of data bytes plus 1 (checksum byte) plus 1 (length byte itself).
+
+For example you want to change the "Charge Term Taper Current":
+- DF address: `0x4693`
+- Data length for I2 DF type: 2 bytes
+- Data (new value): 16 mA = `0x0010`
+
+Send the data:
+```
+beginTransmission
+write: 0x3E - call the function AltManufacturingAccess
+write: 0x[ 93 46 ] - the DF address in Little Endian
+write: 0x[ 10 00 ] - the data in Little Endian
+endTransmission
+```
+
+All bytes sent during the session: `[ 3E 93 46 10 00 ]`
+
+Calculate the checksum:
+```
+0x93 + 0x46 + 0x10 + 0x00 = E9
+byte(~0x00E9) = byte(0xFF16) = 0x16
+```
+
+Calculate the length:
+```
+2 + 2 = 4
+```
+
+Send the checksum and length:
+```
+beginTransmission
+write: 0x60 - call the function MACDataChecksum
+write: 0x16 - calculated checksum
+write: 0x04 - calculated length
+endTransmission
+```
+
+All bytes sent during the session: `[ 60 16 04 ]`
