@@ -50,3 +50,11 @@ endTransmission
 ```
 
 All bytes sent during the session: `[ 60 16 04 ]`
+
+## Credits
+* User "silomilo" from the Texas Intruments forum:
+  - https://e2e.ti.com/support/power-management-group/power-management/f/power-management-forum/738029/bq28z610-data-flash-access-issues/2726302#2726302
+
+## Sources
+* [data_flash_access.cpp#dfWriteBytes()](https://github.com/asilichenko/bq28z610-arduino-driver/blob/master/data_flash_access.cpp#L133)
+* [utils.cpp#sendData()](https://github.com/asilichenko/bq28z610-arduino-driver/blob/master/utils.cpp#L101)
