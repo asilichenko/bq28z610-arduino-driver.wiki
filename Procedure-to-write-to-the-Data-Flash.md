@@ -23,6 +23,10 @@ For example you want to change the "Charge Term Taper Current":
 - Checksum length: 1 byte
 - Length length: 1 byte
 
+> Basically, if we have a value 0xAAaa, it means:
+> - byte 0xaa goes to the address 0x4693
+> - byte 0xAA goes to the address 0x4694
+
 Send the data:
 ```
 beginTransmission
